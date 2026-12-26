@@ -27,7 +27,7 @@ The first start prints a one-time link for creating the admin login. Forgot the 
 
 ## Put it online
 
-1. **Supabase:** create a project in Singapore. Under Connect, copy the **Session pooler** connection string (Render cannot use the direct one) and put your database password in it.
+1. **Supabase:** create a project, and set `region` in `render.yaml` to the Render region nearest to it. Under Connect, copy the **Session pooler** connection string (Render cannot use the direct one) and put your database password in it.
 2. **This computer:** copy `.env.example` to `.env`, set `DATABASE_URL`, stop the site, then run `npm run push-local` to send your content and login to Supabase.
 3. **GitHub:** push this folder to a public repository. Under Settings > Pages, set Source to **GitHub Actions**.
 4. **Render:** New > Blueprint, pick the repository, and paste `DATABASE_URL` when asked.
