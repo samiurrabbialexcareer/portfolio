@@ -20,8 +20,6 @@ concurrency:
 
 jobs:
   publish:
-    # Set RENDER_URL under Settings > Secrets and variables > Actions > Variables.
-    if: vars.RENDER_URL != ''
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -35,7 +33,7 @@ jobs:
         uses: actions/configure-pages@v6
       - run: node scripts/export-site.js
         env:
-          SOURCE_URL: ${{ vars.RENDER_URL }}
+          SOURCE_URL: https://portfolio-admin-2c41.onrender.com
           TARGET_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
         with:

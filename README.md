@@ -31,7 +31,7 @@ The first start prints a one-time link for creating the admin login. Forgot the 
 2. **This computer:** copy `.env.example` to `.env`, set `DATABASE_URL`, stop the site, then run `npm run push-local` to send your content and login to Supabase.
 3. **GitHub:** push this folder to a public repository. Under Settings > Pages, set Source to **GitHub Actions**.
 4. **Render:** New > Blueprint, pick the repository, and paste `DATABASE_URL` when asked.
-5. **GitHub:** under Settings > Secrets and variables > Actions > Variables, add `RENDER_URL` with the address Render gave you. Then run "Publish site" in the Actions tab.
+5. **GitHub:** set `SOURCE_URL` in `.github/workflows/pages.yml` to the address Render gave you, and push. "Publish site" then runs in the Actions tab.
 6. **Optional, for publishing right after each save:** create a fine-grained GitHub token for this repository only, with Actions set to read and write. Add it in Render as `GITHUB_TOKEN`.
 
 Never commit `.env` or paste its values anywhere public. If the repository has a different name, change `SITE_URL` and `GITHUB_REPO` in `render.yaml`.
